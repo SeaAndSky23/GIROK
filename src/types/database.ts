@@ -380,6 +380,7 @@ export type Database = {
     }
     Functions: {
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_username_available: { Args: { p_username: string }; Returns: boolean }
     }
     Enums: {
       author_role: "story" | "art" | "original_author" | "adaptation"
