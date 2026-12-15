@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../features/auth/useAuth'
+import { Avatar } from '../ui/Avatar'
 import { Logo } from './Logo'
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
@@ -32,8 +33,13 @@ export function Layout() {
             (session ? (
               <div className="flex items-center gap-4">
                 {profile && (
-                  <Link to={`/u/${profile.username}`} className="text-sm font-medium hover:text-celadon">
-                    @{profile.username}
+                  <Link
+                    to={`/u/${profile.username}`}
+                    className="flex items-center gap-2 text-sm font-medium hover:text-celadon"
+                  >
+                    <Avatar url={profile.avatar_url} name={profile.display_name || profile.username} size="sm" />
+                    <span className="hidden sm:inline">@{profile.username}</span>
+                    <span className="sr-only sm:hidden">Mi perfil</span>
                   </Link>
                 )}
                 <button onClick={handleSignOut} className="text-sm text-muted hover:text-paper">

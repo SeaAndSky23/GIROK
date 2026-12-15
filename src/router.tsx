@@ -5,6 +5,7 @@ import CatalogPage from './pages/CatalogPage'
 import LibraryPage from './pages/LibraryPage'
 import ManhwaDetailPage from './pages/ManhwaDetailPage'
 import ProfilePage from './pages/ProfilePage'
+import SettingsPage from './pages/SettingsPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage'
@@ -25,7 +26,10 @@ export const router = createBrowserRouter([
       { path: '/restablecer', element: <ResetPasswordPage /> },
       {
         element: <ProtectedRoute />,
-        children: [{ path: '/biblioteca', element: <LibraryPage /> }],
+        children: [
+          { path: '/biblioteca', element: <LibraryPage /> },
+          { path: '/ajustes', element: <SettingsPage /> },
+        ],
       },
       {
         element: <AdminRoute />,
