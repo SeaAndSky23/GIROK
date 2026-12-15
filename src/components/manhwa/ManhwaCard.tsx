@@ -30,7 +30,9 @@ export function ManhwaCard({ slug, title, coverUrl, rating = 0, readers = 0 }: M
       </h3>
       <p className="flex gap-3 text-xs text-muted">
         <span className="text-gold">★ {rating > 0 ? rating.toFixed(1) : 'Sin notas'}</span>
-        <span>{readers} lectores</span>
+        <span>
+          {readers} {readers === 1 ? 'lector' : 'lectores'}
+        </span>
       </p>
     </Link>
   )
